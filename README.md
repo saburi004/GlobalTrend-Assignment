@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Task Management Web Application
 
-## Getting Started
+A full-stack task management application built with Next.js 14, MongoDB, and NextAuth.js.
 
-First, run the development server:
+## Tech Stack
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+- **Framework**: Next.js 14 (App Router)
+- **Database**: MongoDB with Mongoose
+- **Authentication**: NextAuth.js (Credentials Provider)
+- **Styling**: Tailwind CSS
+- **Language**: TypeScript
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Features
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+- **Authentication**: Secure Login and Registration (Email/Password).
+- **Task Management**: Create, Read, Update, Delete tasks.
+- **Filtering**: Filter tasks by status (Pending, In Progress, Completed).
+- **Responsive UI**: Optimized for mobile and desktop.
+- **Security**: Protected routes and API endpoints.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Local Setup
 
-## Learn More
+1. **Clone the repository** (if applicable)
 
-To learn more about Next.js, take a look at the following resources:
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+3. **Configure Environment Variables**:
+   Create a `.env.local` file in the root directory:
+   ```env
+   MONGO_URI=mongodb://localhost:27017/task-manager
+   NEXTAUTH_SECRET=your-secret-key
+   NEXTAUTH_URL=http://localhost:3000
+   ```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+4. **Run the development server**:
+   ```bash
+   npm run dev
+   ```
 
-## Deploy on Vercel
+5. **Open http://localhost:3000** to view the application.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Deployment
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This app is ready for deployment on Vercel.
+- Ensure you set the Environment Variables in Vercel.
+- Whitelist Vercel IP in MongoDB Atlas if using a cloud database.
+
+## API Documentation
+
+- `POST /api/register`: Register a new user.
+- `GET /api/tasks`: Fetch all tasks for the logged-in user.
+- `POST /api/tasks`: Create a new task.
+- `PUT /api/tasks/[id]`: Update a task.
+- `DELETE /api/tasks/[id]`: Delete a task.
